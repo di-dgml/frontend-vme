@@ -1,0 +1,24 @@
+#!/bin/sh
+# Contrôles rapides avant commit (dépôt frontend seul) : secrets, mise en forme, lint, typage.
+set -e
+cd "$(git rev-parse --show-toplevel)"
+
+# 1. Aucun fichier d'environnement, vidage de base ou clé privée.
+forbidden="$(git diff --cached --name-only --diff-filter=ACMR | grep -E '(^|/)\.env($|\.)|\.(dump|pem|key|p12|pfx)$' | grep -vE '\.env\.example$' || true)"
+if [ -n "$forbidden" ]; then
+  echo "Commit refusé : fichier sensible"
+  echo "$forbidden"
+  exit 1
+fi
+
+# 2. Aucun secret évident dans les lignes ajoutées (la valeur n'est pas affichée).
+#    Les hooks sont exclus : ils contiennent eux-mêmes les motifs recherchés.
+if git diff --cached -U0 --no-color -- . ':(exclude).githooks' | grep -E '^\+' | grep -E 'BEGIN [A-Z ]*PRIVATE KEY|NUXT_API_PROXY_KEY=[^[:space:]#]+|_authToken=' | grep -qvE 'NUXT_API_PROXY_KEY=$'; then
+  echo "Commit refusé : une ligne ajoutée ressemble à un secret."
+  exit 1
+fi
+
+# 3. Qualité.
+if git diff --cached --name-only --diff-filter=ACMR | grep -qE '\.(vue|ts|mjs|css)$'; then
+  npm run -s format:check && npm run -s lint && npm run -s typecheck
+fi

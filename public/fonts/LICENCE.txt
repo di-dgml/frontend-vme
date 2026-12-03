@@ -1,0 +1,4 @@
+Montserrat - Copyright The Montserrat Project Authors (https://github.com/JulietaUla/Montserrat)
+Licence : SIL Open Font License, version 1.1
+Texte : https://github.com/google/fonts/blob/main/ofl/montserrat/OFL.txt
+Fichiers WOFF2 repris sans modification de BaseP7 (frontend/public/dgml).

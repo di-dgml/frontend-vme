@@ -1,0 +1,5 @@
+#!/bin/sh
+# Tests, build et audit avant envoi (dépôt frontend seul).
+set -e
+cd "$(git rev-parse --show-toplevel)"
+npm test && npm run build && npm audit --audit-level=high

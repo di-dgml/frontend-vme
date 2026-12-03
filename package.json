@@ -1,0 +1,36 @@
+{
+  "name": "vme",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "nuxt dev --host 127.0.0.1 --port 4280",
+    "build": "nuxt build",
+    "prepare:types": "nuxt prepare",
+    "typecheck": "nuxt typecheck",
+    "lint": "eslint .",
+    "format": "prettier --write app server tests nuxt.config.ts eslint.config.mjs vitest.config.ts",
+    "format:check": "prettier --check app server tests nuxt.config.ts eslint.config.mjs vitest.config.ts",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "lucide-vue-next": "^0.577.0",
+    "nuxt": "^4.6.2",
+    "vue": "^3.5.44",
+    "vue-router": "^5.4.0"
+  },
+  "devDependencies": {
+    "@nuxt/eslint": "^1.17.0",
+    "@types/node": "^24.19.2",
+    "eslint": "^10.15.0",
+    "prettier": "^3.10.1",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.1",
+    "vue-tsc": "^3.3.14"
+  },
+  "overrides": {
+    "tar": "^8.1.0"
+  }
+}

@@ -1,0 +1,166 @@
+/* BaseP7 — socle de réemploi v1.0, 21 novembre 2026.
+   Charger séparément Montserrat et conserver les licences des ressources.
+   Thème limité à .ui-app : aucun nom, logo ou contenu DGML inclus. */
+:root {
+  --ui-brand: #0a3764;
+  --ui-action: #175fb8;
+  --ui-text: #283344;
+  --ui-muted: #596777;
+  --ui-background: #f4f5f7;
+  --ui-surface: #ffffff;
+  --ui-border: #dce2e9;
+  --ui-control-border: #8a9aaf;
+  --ui-selected: #edf3fb;
+  --ui-accent: #aa9033;
+  --ui-success: #166534;
+  --ui-error: #b91c1c;
+  --ui-warning: #92400e;
+  --ui-font: Montserrat, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --ui-text-size: 1rem;
+  --ui-reading-width: 80ch;
+  --ui-radius: 8px;
+  --ui-space-1: 4px;
+  --ui-space-2: 8px;
+  --ui-space-3: 12px;
+  --ui-space-4: 16px;
+  --ui-space-6: 24px;
+  --ui-space-8: 32px;
+  --ui-space-12: 48px;
+  --ui-motion: 180ms;
+}
+.ui-app {
+  box-sizing: border-box;
+  min-height: 100%;
+  padding: 24px;
+  background: var(--ui-background);
+  color: var(--ui-text);
+  font: 400 var(--ui-text-size)/1.6 var(--ui-font);
+}
+.ui-app *,
+.ui-app *::before,
+.ui-app *::after {
+  box-sizing: inherit;
+}
+.ui-app :is(h1, h2, h3, h4) {
+  color: var(--ui-brand);
+  line-height: 1.35;
+  font-weight: 700;
+}
+.ui-app h1 {
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+}
+.ui-app h2 {
+  font-size: 1.5rem;
+}
+.ui-app h3 {
+  font-size: 1.25rem;
+}
+.ui-app a {
+  color: var(--ui-action);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ui-app :is(button, input, textarea, select) {
+  font: inherit;
+}
+.ui-app :is(button, a, input, textarea, select):focus-visible {
+  outline: 3px solid var(--ui-action);
+  outline-offset: 4px;
+}
+.ui-app .ui-panel {
+  background: var(--ui-surface);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius);
+  padding: 24px;
+}
+.ui-app .ui-button {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 10px 16px;
+  border: 1px solid var(--ui-action);
+  border-radius: 4px;
+  background: var(--ui-action);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color var(--ui-motion),
+    border-color var(--ui-motion);
+}
+.ui-app .ui-button:hover:not(:disabled) {
+  background: var(--ui-brand);
+  border-color: var(--ui-brand);
+}
+.ui-app .ui-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.ui-app .ui-button-secondary {
+  background: var(--ui-surface);
+  color: var(--ui-brand);
+  border-color: var(--ui-control-border);
+}
+.ui-app .ui-button-secondary:hover:not(:disabled) {
+  background: var(--ui-selected);
+  color: var(--ui-brand);
+}
+.ui-app .ui-label {
+  display: grid;
+  gap: 8px;
+  font-weight: 500;
+}
+.ui-app .ui-input {
+  min-height: 44px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--ui-control-border);
+  border-radius: 4px;
+  color: var(--ui-text);
+  background: var(--ui-surface);
+}
+.ui-app .ui-input[aria-invalid='true'] {
+  border: 2px solid var(--ui-error);
+}
+.ui-app .ui-error {
+  color: var(--ui-error);
+}
+.ui-app .ui-muted {
+  color: var(--ui-muted);
+}
+.ui-app .ui-reading {
+  max-width: var(--ui-reading-width);
+  line-height: 1.7;
+}
+.ui-app .ui-reading p {
+  margin-block: 12px;
+}
+.ui-app .ui-reading :is(h1, h2, h3, h4, h5, h6) {
+  margin: 26px 0 12px;
+  scroll-margin-top: var(--ui-heading-offset, 24px);
+}
+.ui-app .ui-reading li {
+  margin-block: 6px;
+}
+.ui-app .ui-reading img {
+  max-width: 100%;
+  height: auto;
+}
+@media (max-width: 639px) {
+  .ui-app,
+  .ui-app .ui-panel {
+    padding: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ui-app {
+    --ui-motion: 0ms;
+  }
+  .ui-app *,
+  .ui-app *::before,
+  .ui-app *::after {
+    scroll-behavior: auto !important;
+  }
+}
+/* Défilement d’un plan : utiliser scrollIntoView({ behavior: 'smooth' })
+   hors préférence de mouvement réduit ; régler --ui-heading-offset
+   sur la hauteur des barres fixes + 24px. Le thème ne gère pas la logique. */
