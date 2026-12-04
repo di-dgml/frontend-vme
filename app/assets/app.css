@@ -613,11 +613,34 @@ body {
   justify-content: space-between;
   gap: var(--ui-space-3);
 }
+/* Filtres alignés sur une ligne : recherche plus large, listes égales, bouton à sa taille. */
 .filters.is-wide {
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+}
+.filters.is-wide > * {
+  flex: 1 1 130px;
 }
 .filters.is-wide > :first-child {
-  grid-column: span 2;
+  flex: 2 1 240px;
+}
+.filters.is-wide > .ui-button {
+  flex: 0 0 auto;
+}
+/* L’aide sous la recherche ne décale plus les autres champs (elle reste liée par aria-describedby). */
+@media (min-width: 1100px) {
+  .filters .field {
+    position: relative;
+  }
+  .filters .field-hint {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    margin-top: var(--ui-space-1);
+  }
+  .filters:has(.field-hint) {
+    padding-bottom: 1.75rem;
+  }
 }
 .row-actions {
   display: flex;
@@ -671,40 +694,31 @@ body {
   .form-grid {
     grid-template-columns: 1fr;
   }
-  .filters.is-wide > :first-child {
-    grid-column: auto;
+  .filters.is-wide > * {
+    flex-basis: 100%;
   }
 }
 
 /* Module Sections et unités administratives */
-.section-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
-  gap: var(--ui-space-4);
-}
-.section-card {
-  display: grid;
-  align-content: start;
-  gap: var(--ui-space-3);
-  padding: var(--ui-space-4);
-  border: 1px solid var(--ui-border);
-  border-top: 4px solid var(--ui-brand);
-  border-radius: 8px;
-  background: var(--ui-surface);
-  min-width: 0;
-}
-.section-card-head {
-  display: grid;
-  gap: var(--ui-space-2);
-}
-.ui-app .section-card-title {
-  font-size: 1.0625rem;
-  line-height: 1.4;
-  margin: 0;
+.section-table .section-name {
+  font-weight: 600;
   overflow-wrap: anywhere;
 }
+.section-table :is(td, th) {
+  vertical-align: middle;
+}
+/* Un tbody par section : on garde le trait entre deux sections. */
+.section-table tbody:not(:last-child) tr:last-child td {
+  border-bottom: 1px solid var(--ui-border);
+}
+.section-table .unit-row td {
+  background: var(--ui-background);
+  font-size: 0.8125rem;
+}
+.section-table .unit-row td:first-child {
+  padding-left: var(--ui-space-6);
+}
 .sigle-badge {
-  justify-self: start;
   display: inline-block;
   padding: 2px var(--ui-space-2);
   border-radius: 4px;
@@ -713,40 +727,36 @@ body {
   font-weight: 700;
   font-size: 0.875rem;
   letter-spacing: 0.04em;
+  white-space: nowrap;
 }
 .sigle-badge.is-small {
-  margin-right: var(--ui-space-2);
   font-size: 0.8125rem;
 }
-.section-units summary {
+.unit-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ui-space-1);
   min-height: 44px;
-  display: flex;
-  align-items: center;
-  cursor: pointer;
-  font-weight: 600;
+  padding: 0 var(--ui-space-2);
+  border: 0;
+  border-radius: 4px;
+  background: none;
   color: var(--ui-action);
+  font: inherit;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
 }
-.unit-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: var(--ui-space-2);
+.unit-toggle:hover {
+  background: var(--ui-selected);
 }
-.unit-list li {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--ui-space-2);
-  padding: var(--ui-space-2) 0;
-  border-top: 1px solid var(--ui-border);
-  overflow-wrap: anywhere;
+.unit-toggle-icon {
+  display: inline-flex;
+  transform: rotate(-90deg);
+  transition: transform var(--ui-motion) ease;
 }
-.section-card footer {
-  justify-content: flex-end;
-  border-top: 1px solid var(--ui-border);
-  padding-top: var(--ui-space-2);
+.unit-toggle[aria-expanded='true'] .unit-toggle-icon {
+  transform: none;
 }
 
 /* Module Articles */

@@ -15,6 +15,14 @@ const totals = ref({ sections: 0, units: 0 })
 const busy = ref(false)
 const error = ref('')
 const notice = ref('')
+/** Sections dont les unités sont dépliées (conservé entre deux pages). */
+const opened = ref(new Set<number>())
+const isOpen = (section: Section) => opened.value.has(section.id)
+function toggle(section: Section) {
+  const next = new Set(opened.value)
+  if (!next.delete(section.id)) next.add(section.id)
+  opened.value = next
+}
 
 async function load(page = meta.value.current_page) {
   if (busy.value) return
@@ -103,39 +111,71 @@ useLiveSearch(q, () => load(1), busy)
         />
         <UiButton type="submit" :busy="busy">Rechercher</UiButton>
       </form>
-      <p v-if="!rows.length" class="ui-muted" role="status">
-        {{ busy ? 'Chargement…' : 'Aucune section trouvée!' }}
-      </p>
-      <div class="section-grid" :aria-busy="busy">
-        <article v-for="section in rows" :key="section.id" class="section-card">
-          <header class="section-card-head">
-            <span class="sigle-badge">{{ section.sigle }}</span>
-            <h2 class="section-card-title">
-              <NuxtLink :to="`/admin/sections/${section.id}`">{{ section.name }}</NuxtLink>
-            </h2>
-          </header>
-          <details class="section-units">
-            <summary>{{ section.units_count ?? 0 }} unité(s)</summary>
-            <ul v-if="section.units?.length" class="unit-list">
-              <li v-for="unit in section.units" :key="unit.id">
-                <div>
-                  <span class="sigle-badge is-small">{{ unit.sigle }}</span>
-                  <span>{{ unit.name }}</span>
-                </div>
+      <div
+        class="table-scroll"
+        tabindex="0"
+        role="region"
+        aria-label="Liste des sections"
+        :aria-busy="busy"
+      >
+        <table class="table section-table">
+          <caption class="visually-hidden">
+            Sections et unités administratives
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Sigle</th>
+              <th scope="col">Section</th>
+              <th scope="col">Unités</th>
+              <th scope="col">Actions</th>
+            </tr>
+          </thead>
+          <tbody v-if="!rows.length">
+            <tr>
+              <td colspan="4" class="table-empty ui-muted" role="status">
+                {{ busy ? 'Chargement…' : 'Aucune section trouvée!' }}
+              </td>
+            </tr>
+          </tbody>
+          <tbody v-for="section in rows" :key="section.id">
+            <tr class="section-row">
+              <td>
+                <span class="sigle-badge">{{ section.sigle }}</span>
+              </td>
+              <td class="section-name">
+                <NuxtLink :to="`/admin/sections/${section.id}`">{{ section.name }}</NuxtLink>
+              </td>
+              <td>
+                <button
+                  v-if="section.units_count"
+                  type="button"
+                  class="unit-toggle"
+                  :aria-expanded="isOpen(section)"
+                  :aria-label="`${isOpen(section) ? 'Masquer' : 'Afficher'} les ${section.units_count} unité(s) de ${section.sigle}`"
+                  @click="toggle(section)"
+                >
+                  <span class="unit-toggle-icon" aria-hidden="true">
+                    <AppIcon name="chevron-down" :size="18" />
+                  </span>
+                  {{ section.units_count }} unité(s)
+                </button>
+                <span v-else class="ui-muted">0 unité</span>
+              </td>
+              <td>
                 <div class="row-actions">
                   <NuxtLink
-                    :to="`/admin/unites/${unit.id}`"
+                    :to="`/admin/unites/nouvelle?section=${section.id}`"
                     class="icon-button"
-                    :aria-label="`Voir l’unité ${unit.sigle}`"
-                    :title="`Voir l’unité ${unit.sigle}`"
+                    :aria-label="`Ajouter une unité à ${section.sigle}`"
+                    :title="`Ajouter une unité à ${section.sigle}`"
                   >
-                    <AppIcon name="eye" />
+                    <AppIcon name="plus" />
                   </NuxtLink>
                   <NuxtLink
-                    :to="`/admin/unites/${unit.id}/modifier`"
+                    :to="`/admin/sections/${section.id}/modifier`"
                     class="icon-button"
-                    :aria-label="`Modifier l’unité ${unit.sigle}`"
-                    :title="`Modifier l’unité ${unit.sigle}`"
+                    :aria-label="`Modifier la section ${section.sigle}`"
+                    :title="`Modifier la section ${section.sigle}`"
                   >
                     <AppIcon name="edit" />
                   </NuxtLink>
@@ -143,46 +183,59 @@ useLiveSearch(q, () => load(1), busy)
                     type="button"
                     class="icon-button is-danger"
                     :disabled="deletion.busy.value"
-                    :aria-label="`Supprimer l’unité ${unit.sigle}`"
-                    :title="`Supprimer l’unité ${unit.sigle}`"
-                    @click="removeUnit(unit)"
+                    :aria-label="`Supprimer la section ${section.sigle}`"
+                    :title="`Supprimer la section ${section.sigle}`"
+                    @click="removeSection(section)"
                   >
                     <AppIcon name="trash" />
                   </button>
                 </div>
-              </li>
-            </ul>
-            <p v-else class="ui-muted">Aucune unité administrative associée !</p>
-          </details>
-          <footer class="row-actions">
-            <NuxtLink
-              :to="`/admin/unites/nouvelle?section=${section.id}`"
-              class="icon-button"
-              :aria-label="`Ajouter une unité à ${section.sigle}`"
-              :title="`Ajouter une unité à ${section.sigle}`"
-            >
-              <AppIcon name="plus" />
-            </NuxtLink>
-            <NuxtLink
-              :to="`/admin/sections/${section.id}/modifier`"
-              class="icon-button"
-              :aria-label="`Modifier la section ${section.sigle}`"
-              :title="`Modifier la section ${section.sigle}`"
-            >
-              <AppIcon name="edit" />
-            </NuxtLink>
-            <button
-              type="button"
-              class="icon-button is-danger"
-              :disabled="deletion.busy.value"
-              :aria-label="`Supprimer la section ${section.sigle}`"
-              :title="`Supprimer la section ${section.sigle}`"
-              @click="removeSection(section)"
-            >
-              <AppIcon name="trash" />
-            </button>
-          </footer>
-        </article>
+              </td>
+            </tr>
+            <template v-if="isOpen(section)">
+              <tr v-for="unit in section.units ?? []" :key="unit.id" class="unit-row">
+                <td>
+                  <span class="sigle-badge is-small">{{ unit.sigle }}</span>
+                </td>
+                <td colspan="2">{{ unit.name }}</td>
+                <td>
+                  <div class="row-actions">
+                    <NuxtLink
+                      :to="`/admin/unites/${unit.id}`"
+                      class="icon-button"
+                      :aria-label="`Voir l’unité ${unit.sigle}`"
+                      :title="`Voir l’unité ${unit.sigle}`"
+                    >
+                      <AppIcon name="eye" />
+                    </NuxtLink>
+                    <NuxtLink
+                      :to="`/admin/unites/${unit.id}/modifier`"
+                      class="icon-button"
+                      :aria-label="`Modifier l’unité ${unit.sigle}`"
+                      :title="`Modifier l’unité ${unit.sigle}`"
+                    >
+                      <AppIcon name="edit" />
+                    </NuxtLink>
+                    <button
+                      type="button"
+                      class="icon-button is-danger"
+                      :disabled="deletion.busy.value"
+                      :aria-label="`Supprimer l’unité ${unit.sigle}`"
+                      :title="`Supprimer l’unité ${unit.sigle}`"
+                      @click="removeUnit(unit)"
+                    >
+                      <AppIcon name="trash" />
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr v-if="!section.units?.length" class="unit-row">
+                <td></td>
+                <td colspan="3" class="ui-muted">Aucune unité administrative associée !</td>
+              </tr>
+            </template>
+          </tbody>
+        </table>
       </div>
       <UiPagination
         :page="meta.current_page"
