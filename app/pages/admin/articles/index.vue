@@ -101,7 +101,11 @@ useLiveSearch(q, () => load(1), busy)
     <UiNotice v-if="deletion.error.value" kind="error">{{ deletion.error.value }}</UiNotice>
     <UiNotice v-if="error" kind="error">{{ error }}</UiNotice>
     <section class="ui-panel stack">
-      <form class="filters is-wide" role="search" @submit.prevent="load(1)">
+      <form
+        class="filters is-wide aligned-filters article-filters"
+        role="search"
+        @submit.prevent="load(1)"
+      >
         <UiField
           v-model="q"
           label="Rechercher un article..."
@@ -132,7 +136,7 @@ useLiveSearch(q, () => load(1), busy)
           label="Par page"
           :options="['10', '25', '50'].map((value) => ({ value, label: value }))"
         />
-        <UiButton type="submit" :busy="busy">Rechercher</UiButton>
+        <div class="filter-submit"><UiButton type="submit" :busy="busy">Rechercher</UiButton></div>
       </form>
       <UiTable
         caption="Liste des articles"

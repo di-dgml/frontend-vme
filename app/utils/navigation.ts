@@ -28,12 +28,14 @@ const ADMIN: NavItem[] = [
 ]
 
 const MATERIALS: NavItem[] = [
+  { label: 'Tableau de bord', to: '/tableau-de-bord', icon: 'dashboard' },
   { label: 'Nouvelle valorisation', to: '/matieres/valorisation', icon: 'plus' },
   { label: 'Projets en cours', to: '/matieres/projets', icon: 'materials' },
   { label: 'Listes valorisées', to: '/matieres/valorisees', icon: 'check' },
 ]
 
 const BUILDINGS: NavItem[] = [
+  { label: 'Tableau de bord', to: '/tableau-de-bord', icon: 'dashboard' },
   { label: 'Nouveau projet', to: '/batiments/projets/nouveau', icon: 'plus' },
   { label: 'Nouveau bâtiment', to: '/batiments/nouveau', icon: 'buildings' },
   { label: 'Projets en cours', to: '/batiments/projets', icon: 'materials' },
@@ -64,16 +66,16 @@ export function menuFor(user: CurrentUser, exists: Exists): NavItem[] {
   )
 }
 
-/** Page d’arrivée de l’ancien VME selon le rôle (AUT-08), tant que le module existe. */
+/** Chaque rôle rejoint son tableau de bord après connexion ou changement de rôle. */
 export function homePath(user: CurrentUser, exists: Exists): string {
   if (user.must_change_password) return '/mot-de-passe'
   if (user.roles.length > 1 && !user.active_role) return '/choix-role'
   const targets: Record<RoleName, string> = {
     administrateur: '/admin',
-    operateur_validation_vm: '/matieres/projets?statut=in_waiting',
-    operateur_saisie_vm: '/matieres/valorisees',
-    operateur_validation_vb: '/batiments/projets',
-    operateur_saisie_vb: '/batiments/valorises',
+    operateur_validation_vm: '/tableau-de-bord',
+    operateur_saisie_vm: '/tableau-de-bord',
+    operateur_validation_vb: '/tableau-de-bord',
+    operateur_saisie_vb: '/tableau-de-bord',
   }
   const target = user.active_role ? targets[user.active_role] : undefined
   return target && exists(target) ? target : '/'

@@ -671,3 +671,52 @@ body {
     break-inside: avoid;
   }
 }
+
+/* Labels, contrôles et aides partagent leurs lignes : une aide ne décale plus les champs voisins. */
+.ui-app .aligned-filters {
+  align-items: stretch;
+  row-gap: var(--ui-space-2);
+}
+.ui-app .aligned-filters > :is(.field, .filter-submit) {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  align-content: start;
+}
+.ui-app .aligned-filters > .field > :is(.field-control, .ui-input) {
+  grid-row: 2;
+  align-self: start;
+}
+.ui-app .filter-submit > .ui-button {
+  grid-row: 2;
+  align-self: start;
+  white-space: nowrap;
+}
+.ui-app .aligned-filters.is-wide > :first-child {
+  grid-column: auto;
+}
+.ui-app .article-filters {
+  grid-template-columns: minmax(200px, 2fr) repeat(3, minmax(115px, 1fr)) auto;
+}
+.ui-app .user-filters {
+  grid-template-columns: minmax(180px, 1.5fr) repeat(4, minmax(100px, 1fr)) auto;
+}
+.ui-app .section-filters {
+  grid-template-columns: minmax(200px, 1fr) minmax(120px, 180px) auto;
+}
+.ui-app .backup-schedule {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.ui-app .backup-schedule input[type='time'] {
+  height: 44px;
+}
+@media (max-width: 1199px) {
+  .ui-app :is(.article-filters, .user-filters) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 639px) {
+  .ui-app :is(.article-filters, .user-filters, .section-filters, .backup-schedule) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

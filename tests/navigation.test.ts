@@ -90,14 +90,21 @@ describe('decideAccess', () => {
 })
 
 describe('menus et page d’arrivée', () => {
-  it('reprend les pages d’arrivée de l’ancien VME', () => {
+  it('ouvre le tableau de bord du rôle actif', () => {
     expect(homePath(user(['administrateur']), all)).toBe('/admin')
-    expect(homePath(user(['operateur_validation_vm']), all)).toBe(
-      '/matieres/projets?statut=in_waiting',
-    )
-    expect(homePath(user(['operateur_saisie_vm']), all)).toBe('/matieres/valorisees')
-    expect(homePath(user(['operateur_validation_vb']), all)).toBe('/batiments/projets')
-    expect(homePath(user(['operateur_saisie_vb']), all)).toBe('/batiments/valorises')
+    for (const role of [
+      'operateur_validation_vm',
+      'operateur_saisie_vm',
+      'operateur_validation_vb',
+      'operateur_saisie_vb',
+    ] as RoleName[]) {
+      expect(homePath(user([role]), all)).toBe('/tableau-de-bord')
+      expect(menuFor(user([role]), all)).toContainEqual({
+        label: 'Tableau de bord',
+        to: '/tableau-de-bord',
+        icon: 'dashboard',
+      })
+    }
   })
   it('revient à l’accueil si le module n’est pas livré', () => {
     expect(homePath(user(['administrateur']), () => false)).toBe('/')

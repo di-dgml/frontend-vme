@@ -2,19 +2,22 @@
 import { menuFor } from '~/utils/navigation'
 
 // Compte (changer de rôle, profil, mot de passe, déconnexion) : menu du profil dans l'en-tête.
-const { user, exists } = useAuth()
+const { user, exists, home } = useAuth()
 const route = useRoute()
 const open = ref(false)
 const items = computed(() => (user.value ? menuFor(user.value, exists) : []))
 const collapsed = ref(false)
 const groups = computed(() =>
   [
-    { label: 'Tableau de bord', items: items.value.filter((i) => ['/', '/admin'].includes(i.to)) },
+    {
+      label: 'Tableau de bord',
+      items: items.value.filter((i) => ['/', '/admin', '/tableau-de-bord'].includes(i.to)),
+    },
     {
       label: 'Valorisation & référentiels',
       items: items.value.filter(
         (i) =>
-          !['/', '/admin'].includes(i.to) &&
+          !['/', '/admin', '/tableau-de-bord'].includes(i.to) &&
           !/utilisateurs|roles|statistiques|journal|sauvegardes/.test(i.to),
       ),
     },
@@ -45,7 +48,7 @@ watch(
   <div class="ui-app shell" :class="{ 'nav-collapsed': collapsed }" @keydown.esc="open = false">
     <a class="skip-link" href="#contenu">Aller au contenu</a>
     <header class="shell-header">
-      <NuxtLink to="/" class="shell-brand">
+      <NuxtLink :to="home()" class="shell-brand">
         <span class="shell-logo" aria-hidden="true">
           <img src="/images/vme-logo.png" width="1024" height="1024" alt="" />
         </span>

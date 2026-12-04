@@ -42,6 +42,8 @@ Les tableaux défilent horizontalement dans une région accessible au clavier. L
 
 ## Statistiques et habilitations
 
+Chaque rôle rejoint son tableau de bord après connexion ou changement de rôle : administration sur `/admin`, opérateurs et validateurs sur `/tableau-de-bord`. Le tableau personnel présente les projets à compléter de l’utilisateur, la file de validation autorisée, ses projets validés et ses notifications. Les compteurs utilisent les totaux paginés Laravel ; aucune donnée d’administration n’est chargée pour un rôle opérateur. Le logo et l’entrée « Tableau de bord » ramènent à l’espace du rôle actif.
+
 `/admin/statistiques` agrège toutes les pages des listes et projets validés accessibles à l’administration. Filtres combinés par année de validation, domaine, section, unité et recherche ; évolution mensuelle ou trimestrielle, comparaison annuelle, classement des unités, export CSV et impression. Les montants sont calculés en centimes avec BigInt. Les résultats incomplets ou incohérents sont refusés. Pour de très gros volumes, remplacer la collecte paginée par des agrégats serveur ; la collecte est limitée à 1 000 pages par domaine.
 
 `/admin/roles` présente les rôles disponibles et leur matrice de responsabilités. Les droits affichés sont l’intersection du rôle actif détenu et des permissions renvoyées par l’API. Les attributions restent effectuées par les routes existantes de gestion des utilisateurs et contrôlées côté Laravel. Aucun rôle arbitraire n’est créé côté navigateur.
