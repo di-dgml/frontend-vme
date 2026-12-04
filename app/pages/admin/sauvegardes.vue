@@ -156,29 +156,37 @@ onBeforeUnmount(() => clearTimeout(timer))
         }}</template>
         <template #actions="{ row }">
           <div v-if="row.status === 'ready'" class="row-actions">
-            <a
+            <RowAction
               :href="`/api/admin/backups/${row.id}/download`"
-              class="ui-button ui-button-secondary"
+              icon="download"
+              :label="`Télécharger la sauvegarde du ${formatDateTime(row.created_at)}`"
               download
               :title="`Empreinte SHA-256 : ${row.sha256}`"
-            >
-              <AppIcon name="download" />Télécharger
-            </a>
-            <UiButton variant="secondary" :busy="working === row.id" @click="verify(row)">
-              Vérifier l’intégrité
-            </UiButton>
-            <UiButton variant="danger" :busy="deleting" @click="destroy(row)">
-              <AppIcon name="trash" />Supprimer
-            </UiButton>
+            />
+            <RowAction
+              icon="shield"
+              :label="`Vérifier l’intégrité de la sauvegarde du ${formatDateTime(row.created_at)}`"
+              :busy="working === row.id"
+              :disabled="!!working"
+              @click="verify(row)"
+            />
+            <RowAction
+              icon="trash"
+              danger
+              :label="`Supprimer la sauvegarde du ${formatDateTime(row.created_at)}`"
+              :busy="deleting"
+              :disabled="!!working"
+              @click="destroy(row)"
+            />
           </div>
-          <UiButton
+          <RowAction
             v-else-if="row.status === 'failed'"
-            variant="danger"
+            icon="trash"
+            danger
+            :label="`Supprimer la sauvegarde du ${formatDateTime(row.created_at)}`"
             :busy="deleting"
             @click="destroy(row)"
-          >
-            <AppIcon name="trash" />Supprimer
-          </UiButton>
+          />
           <span v-else class="ui-muted" role="status">En cours…</span>
         </template>
       </UiTable>
@@ -192,7 +200,7 @@ onBeforeUnmount(() => clearTimeout(timer))
           <input v-model="form.enabled" type="checkbox" />
           <span>Activer la sauvegarde automatique</span>
         </label>
-        <div class="filters">
+        <div class="filters aligned-filters backup-schedule">
           <UiSelect
             v-model="form.frequency"
             label="Fréquence"

@@ -13,7 +13,8 @@
     "lint": "eslint .",
     "format": "prettier --write app server tests nuxt.config.ts eslint.config.mjs vitest.config.ts",
     "format:check": "prettier --check app server tests nuxt.config.ts eslint.config.mjs vitest.config.ts",
-    "test": "vitest run"
+    "test": "vitest run",
+    "test:integration": "node tests/integration/backend.mjs"
   },
   "dependencies": {
     "lucide-vue-next": "^0.577.0",

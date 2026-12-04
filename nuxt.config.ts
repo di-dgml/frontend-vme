@@ -3,7 +3,12 @@ export default defineNuxtConfig({
   compatibilityDate: '2026-11-13',
   modules: ['@nuxt/eslint'],
   devtools: { enabled: false },
-  css: ['~/assets/fonts.css', '~/assets/basep7-theme.css', '~/assets/app.css'],
+  css: [
+    '~/assets/fonts.css',
+    '~/assets/basep7-theme.css',
+    '~/assets/app.css',
+    '~/assets/cbm-theme.css',
+  ],
   components: [{ path: '~/components', pathPrefix: false }],
   // Pas de style en ligne : compatible avec la CSP stricte (server/plugins/csp.ts).
   features: { inlineStyles: false },
@@ -24,13 +29,22 @@ export default defineNuxtConfig({
         'X-Robots-Tag': 'noindex, nofollow',
       },
     },
+    '/sw.js': { headers: { 'Cache-Control': 'no-cache', 'Service-Worker-Allowed': '/' } },
+    '/manifest.webmanifest': { headers: { 'Content-Type': 'application/manifest+json' } },
   },
   app: {
     head: {
       htmlAttrs: { lang: 'fr' },
       title: 'VME',
+      link: [
+        { rel: 'manifest', href: '/manifest.webmanifest' },
+        { rel: 'apple-touch-icon', href: '/icons/vme-192.png' },
+        { rel: 'icon', type: 'image/png', href: '/icons/vme-192.png' },
+      ],
       meta: [
-        { name: 'theme-color', content: '#0a3764' },
+        { name: 'theme-color', content: '#022e56' },
+        { name: 'apple-mobile-web-app-capable', content: 'yes' },
+        { name: 'apple-mobile-web-app-status-bar-style', content: 'default' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
       ],
     },

@@ -7,11 +7,12 @@ import { STATUS_OPTIONS, displayName, statusKind } from '~/utils/users'
 definePageMeta({ permission: 'administrer' })
 useHead({ title: 'Utilisateurs — VME' })
 const api = useApi()
+const route = useRoute()
 const { busy: acting, message: actionMessage, failed: actionFailed, run } = useUserActions()
 const { take } = useFlash()
 const q = ref('')
 const status = ref('')
-const role = ref('')
+const role = ref(typeof route.query.role === 'string' ? route.query.role : '')
 const sort = ref('created_asc')
 const perPage = ref('10')
 const roles = ref<Role[]>([])
@@ -88,7 +89,11 @@ useLiveSearch(q, () => load(1), busy)
     <UiNotice v-if="actionFailed" kind="error">{{ actionMessage }}</UiNotice>
     <UiNotice v-if="error" kind="error">{{ error }}</UiNotice>
     <section class="ui-panel stack">
-      <form class="filters is-wide" role="search" @submit.prevent="load(1)">
+      <form
+        class="filters is-wide aligned-filters user-filters"
+        role="search"
+        @submit.prevent="load(1)"
+      >
         <UiField
           v-model="q"
           label="Rechercher un utilisateur"
@@ -124,7 +129,7 @@ useLiveSearch(q, () => load(1), busy)
           label="Par page"
           :options="['10', '25', '50'].map((value) => ({ value, label: value }))"
         />
-        <UiButton type="submit" :busy="busy">Rechercher</UiButton>
+        <div class="filter-submit"><UiButton type="submit" :busy="busy">Rechercher</UiButton></div>
       </form>
       <UiTable
         caption="Liste des utilisateurs"
@@ -138,7 +143,11 @@ useLiveSearch(q, () => load(1), busy)
         </template>
         <template #email="{ row }">{{ row.email }}</template>
         <template #gender="{ row }">{{ row.gender }}</template>
-        <template #roles="{ row }">{{ row.roles.map((item) => item.label).join(', ') }}</template>
+        <template #roles="{ row }"
+          ><div class="role-summary">
+            <UiBadge v-for="item in row.roles" :key="item.name">{{ item.label }}</UiBadge>
+          </div></template
+        >
         <template #status="{ row }">
           <UiBadge :kind="statusKind(row.status)">{{ row.status_label }}</UiBadge>
         </template>

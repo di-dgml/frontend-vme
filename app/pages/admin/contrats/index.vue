@@ -124,21 +124,18 @@ useLiveSearch(q, () => load(1), busy)
         <template #invoices="{ row }">{{ row.invoices_count ?? 0 }}</template>
         <template #actions="{ row }">
           <div class="row-actions">
-            <NuxtLink
+            <RowAction
               :to="`/admin/contrats/${row.id}/modifier`"
-              class="ui-button ui-button-secondary"
-              :aria-label="`Modifier le contrat ${row.reference}`"
-            >
-              <AppIcon name="edit" />Modifier
-            </NuxtLink>
-            <UiButton
-              variant="danger"
-              :busy="deletion.busy.value"
-              :aria-label="`Supprimer le contrat ${row.reference}`"
+              icon="edit"
+              :label="`Modifier le contrat ${row.reference}`"
+            />
+            <RowAction
+              icon="trash"
+              danger
+              :disabled="deletion.busy.value"
+              :label="`Supprimer le contrat ${row.reference}`"
               @click="remove(row)"
-            >
-              <AppIcon name="trash" />Supprimer
-            </UiButton>
+            />
           </div>
         </template>
       </UiTable>

@@ -96,7 +96,7 @@ useLiveSearch(q, () => load(1), busy)
     <UiNotice v-if="deletion.error.value" kind="error">{{ deletion.error.value }}</UiNotice>
     <UiNotice v-if="error" kind="error">{{ error }}</UiNotice>
     <section class="ui-panel stack">
-      <form class="filters" role="search" @submit.prevent="load(1)">
+      <form class="filters aligned-filters section-filters" role="search" @submit.prevent="load(1)">
         <UiField
           v-model="q"
           label="Rechercher une section"
@@ -109,7 +109,7 @@ useLiveSearch(q, () => load(1), busy)
           label="Par page"
           :options="['6', '12', '24'].map((value) => ({ value, label: value }))"
         />
-        <UiButton type="submit" :busy="busy">Rechercher</UiButton>
+        <div class="filter-submit"><UiButton type="submit" :busy="busy">Rechercher</UiButton></div>
       </form>
       <div
         class="table-scroll"
@@ -163,32 +163,28 @@ useLiveSearch(q, () => load(1), busy)
               </td>
               <td>
                 <div class="row-actions">
-                  <NuxtLink
+                  <RowAction
+                    icon="eye"
+                    :label="`Voir la section ${section.sigle}`"
+                    :to="`/admin/sections/${section.id}`"
+                  />
+                  <RowAction
                     :to="`/admin/unites/nouvelle?section=${section.id}`"
-                    class="icon-button"
-                    :aria-label="`Ajouter une unité à ${section.sigle}`"
-                    :title="`Ajouter une unité à ${section.sigle}`"
-                  >
-                    <AppIcon name="plus" />
-                  </NuxtLink>
-                  <NuxtLink
+                    :label="`Ajouter une unité à ${section.sigle}`"
+                    icon="plus"
+                  />
+                  <RowAction
                     :to="`/admin/sections/${section.id}/modifier`"
-                    class="icon-button"
-                    :aria-label="`Modifier la section ${section.sigle}`"
-                    :title="`Modifier la section ${section.sigle}`"
-                  >
-                    <AppIcon name="edit" />
-                  </NuxtLink>
-                  <button
-                    type="button"
-                    class="icon-button is-danger"
+                    :label="`Modifier la section ${section.sigle}`"
+                    icon="edit"
+                  />
+                  <RowAction
+                    icon="trash"
+                    danger
                     :disabled="deletion.busy.value"
-                    :aria-label="`Supprimer la section ${section.sigle}`"
-                    :title="`Supprimer la section ${section.sigle}`"
+                    :label="`Supprimer la section ${section.sigle}`"
                     @click="removeSection(section)"
-                  >
-                    <AppIcon name="trash" />
-                  </button>
+                  />
                 </div>
               </td>
             </tr>
@@ -200,32 +196,23 @@ useLiveSearch(q, () => load(1), busy)
                 <td colspan="2">{{ unit.name }}</td>
                 <td>
                   <div class="row-actions">
-                    <NuxtLink
+                    <RowAction
                       :to="`/admin/unites/${unit.id}`"
-                      class="icon-button"
-                      :aria-label="`Voir l’unité ${unit.sigle}`"
-                      :title="`Voir l’unité ${unit.sigle}`"
-                    >
-                      <AppIcon name="eye" />
-                    </NuxtLink>
-                    <NuxtLink
+                      :label="`Voir l’unité ${unit.sigle}`"
+                      icon="eye"
+                    />
+                    <RowAction
                       :to="`/admin/unites/${unit.id}/modifier`"
-                      class="icon-button"
-                      :aria-label="`Modifier l’unité ${unit.sigle}`"
-                      :title="`Modifier l’unité ${unit.sigle}`"
-                    >
-                      <AppIcon name="edit" />
-                    </NuxtLink>
-                    <button
-                      type="button"
-                      class="icon-button is-danger"
+                      :label="`Modifier l’unité ${unit.sigle}`"
+                      icon="edit"
+                    />
+                    <RowAction
+                      icon="trash"
+                      danger
                       :disabled="deletion.busy.value"
-                      :aria-label="`Supprimer l’unité ${unit.sigle}`"
-                      :title="`Supprimer l’unité ${unit.sigle}`"
+                      :label="`Supprimer l’unité ${unit.sigle}`"
                       @click="removeUnit(unit)"
-                    >
-                      <AppIcon name="trash" />
-                    </button>
+                    />
                   </div>
                 </td>
               </tr>

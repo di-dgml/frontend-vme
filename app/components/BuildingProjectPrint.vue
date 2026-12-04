@@ -49,9 +49,9 @@ onMounted(async () => {
     <article v-if="project && !loading">
       <img
         class="print-logo"
-        src="/images/vme-identite.png"
-        width="1774"
-        height="887"
+        src="/images/vme-logo.png"
+        width="1024"
+        height="1024"
         alt="VME — Plateforme nationale de valorisation des matières et bâtiments de l’État"
       />
       <h1 class="print-title">
@@ -82,37 +82,44 @@ onMounted(async () => {
           }}
         </div>
       </div>
-      <table class="print-table">
-        <thead>
-          <tr>
-            <th>Intitulé</th>
-            <th>Année cons.</th>
-            <th>Année éval.</th>
-            <th>Âge</th>
-            <th>Surface (m²)</th>
-            <th>Valeur à neuf (FCFA)</th>
-            <th>Coeff. de vétusté</th>
-            <th>Vétusté (FCFA)</th>
-            <th>Valeur intrinsèque (FCFA)</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr v-for="building in project.buildings ?? []" :key="building.id">
-            <td>{{ building.title }}</td>
-            <td class="center">{{ building.construction_year }}</td>
-            <td class="center">{{ building.evaluation_year }}</td>
-            <td class="center">{{ building.age }}</td>
-            <td class="numeric">{{ area(building.area) }}</td>
-            <td class="numeric">{{ plain(building.new_value) }}</td>
-            <td class="numeric">{{ building.depreciation_rate.replace('.', ',') }}</td>
-            <td class="numeric">{{ plain(building.depreciation_value) }}</td>
-            <td class="numeric">{{ plain(building.intrinsic_value) }}</td>
-          </tr>
-          <tr v-if="!project.buildings?.length">
-            <td colspan="9" class="center">Aucun bâtiment pour l'instant.</td>
-          </tr>
-        </tbody>
-      </table>
+      <div
+        class="print-table-scroll"
+        tabindex="0"
+        role="region"
+        aria-label="Bâtiments valorisés, défilement horizontal"
+      >
+        <table class="print-table">
+          <thead>
+            <tr>
+              <th>Intitulé</th>
+              <th>Année cons.</th>
+              <th>Année éval.</th>
+              <th>Âge</th>
+              <th>Surface (m²)</th>
+              <th>Valeur à neuf (FCFA)</th>
+              <th>Coeff. de vétusté</th>
+              <th>Vétusté (FCFA)</th>
+              <th>Valeur intrinsèque (FCFA)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="building in project.buildings ?? []" :key="building.id">
+              <td>{{ building.title }}</td>
+              <td class="center">{{ building.construction_year }}</td>
+              <td class="center">{{ building.evaluation_year }}</td>
+              <td class="center">{{ building.age }}</td>
+              <td class="numeric">{{ area(building.area) }}</td>
+              <td class="numeric">{{ plain(building.new_value) }}</td>
+              <td class="numeric">{{ building.depreciation_rate.replace('.', ',') }}</td>
+              <td class="numeric">{{ plain(building.depreciation_value) }}</td>
+              <td class="numeric">{{ plain(building.intrinsic_value) }}</td>
+            </tr>
+            <tr v-if="!project.buildings?.length">
+              <td colspan="9" class="center">Aucun bâtiment pour l'instant.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
       <p class="print-total">
         Arrêté la valeur intrinsèque des bâtiments ci-dessus à la somme de
         <strong>{{ plain(project.total_intrinsic_value) }} FCFA</strong>

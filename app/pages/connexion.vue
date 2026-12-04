@@ -24,13 +24,12 @@ async function send() {
 
 <template>
   <div>
-    <h1 class="auth-title">Connexion</h1>
-    <p class="ui-muted">Connectez-vous pour accéder à votre compte</p>
+    <h1 class="auth-title">Connexion à votre compte</h1>
     <UiNotice v-if="failed" kind="error">{{ message }}</UiNotice>
     <form class="stack" novalidate @submit.prevent="send">
       <UiField
         v-model="form.email"
-        label="Email"
+        label="Adresse e-mail"
         type="email"
         autocomplete="username"
         required

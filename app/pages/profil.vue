@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { CurrentUser } from '~/types/api'
 import { GENDERS } from '~/utils/users'
+import { effectivePermissions, PERMISSION_LABELS } from '~/utils/roles'
 
 useHead({ title: 'Mon profil — VME' })
 const api = useApi()
@@ -59,6 +60,27 @@ async function leave() {
 <template>
   <div v-if="user" class="stack">
     <h1>Mon profil</h1>
+    <section class="ui-panel stack">
+      <div class="page-head">
+        <h2>Mon espace et mes habilitations</h2>
+        <UiBadge>{{ user.status_label }}</UiBadge>
+      </div>
+      <p>
+        Rôle actif :
+        <strong>{{
+          user.roles.find((role) => role.name === user?.active_role)?.label || 'À sélectionner'
+        }}</strong>
+      </p>
+      <div class="role-summary">
+        <UiBadge v-for="permission in effectivePermissions(user)" :key="permission">{{
+          PERMISSION_LABELS[permission]
+        }}</UiBadge>
+      </div>
+      <NuxtLink v-if="user.roles.length > 1" to="/choix-role">Changer de rôle →</NuxtLink>
+      <p class="ui-muted">
+        Pour modifier les rôles qui vous sont attribués, contactez un administrateur.
+      </p>
+    </section>
     <UiNotice v-if="message && !failed" kind="success">{{ message }}</UiNotice>
     <UiNotice v-if="failed" kind="error">{{ message }}</UiNotice>
     <section v-if="!editing" class="ui-panel stack">

@@ -28,10 +28,20 @@ onMounted(async () => {
 <template>
   <div class="stack">
     <h1>Tableau de bord</h1>
-    <section v-if="user" class="ui-panel welcome">
-      <p class="ui-muted">Bienvenue</p>
-      <p class="welcome-name">{{ user.last_name }} {{ user.first_name }} !</p>
+    <section v-if="user" class="dashboard-hero">
+      <div>
+        <p class="hero-eyebrow">Bienvenue, {{ user.first_name }}</p>
+        <h2>Une gestion optimisée<br /><span>des matières et bâtiments de l’État</span></h2>
+        <p>Recenser · Valoriser · Piloter</p>
+      </div>
     </section>
+    <div class="actions">
+      <NuxtLink to="/admin/statistiques" class="ui-button"
+        ><AppIcon name="statistics" />Statistiques avancées</NuxtLink
+      ><NuxtLink to="/admin/roles" class="ui-button ui-button-secondary"
+        ><AppIcon name="shield" />Rôles & habilitations</NuxtLink
+      >
+    </div>
     <UiNotice v-if="error" kind="error">{{ error }}</UiNotice>
     <p v-if="!summary && !error" class="ui-muted" role="status">Chargement…</p>
     <template v-if="summary">
