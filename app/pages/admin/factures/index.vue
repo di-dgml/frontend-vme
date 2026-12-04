@@ -237,30 +237,25 @@ useLiveSearch([() => filters.q, () => filters.lessor], search, busy)
         <template #actions="{ row }">
           <div class="row-actions">
             <template v-if="!row.validated">
-              <NuxtLink
+              <RowAction
                 :to="`/admin/factures/${row.id}/modifier`"
-                class="ui-button ui-button-secondary"
-                :aria-label="`Modifier la facture ${row.number}`"
-              >
-                <AppIcon name="edit" />Modifier
-              </NuxtLink>
-              <UiButton
-                variant="secondary"
+                icon="edit"
+                :label="`Modifier la facture ${row.number}`"
+              />
+              <RowAction
+                icon="check"
                 :busy="working === row.id"
-                :aria-label="`Valider la facture ${row.number}`"
+                :label="`Valider la facture ${row.number}`"
                 @click="validate(row)"
-              >
-                <AppIcon name="check" />Valider
-              </UiButton>
+              />
             </template>
-            <UiButton
-              variant="danger"
-              :busy="deletion.busy.value"
-              :aria-label="`Supprimer la facture ${row.number}`"
+            <RowAction
+              icon="trash"
+              danger
+              :disabled="deletion.busy.value"
+              :label="`Supprimer la facture ${row.number}`"
               @click="remove(row)"
-            >
-              <AppIcon name="trash" />Supprimer
-            </UiButton>
+            />
           </div>
         </template>
       </UiTable>

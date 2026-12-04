@@ -400,19 +400,19 @@ body {
   letter-spacing: 0.08em;
   text-decoration: none;
 }
-/* Emblème seul : cadrage de la partie gauche de l'identité visuelle (765 × 660 px sur 1774 × 887). */
+/* Le logo fourni est carré et doit rester entièrement visible. */
 .shell-logo {
   display: block;
   flex-shrink: 0;
-  width: 60px;
+  width: 52px;
   height: 52px;
   overflow: hidden;
 }
 .shell-logo img {
   display: block;
-  width: 139px;
-  max-width: none;
-  height: auto;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 .shell-actions {
   margin-left: auto;
@@ -841,7 +841,7 @@ details.ui-panel > summary {
 }
 .print-logo {
   display: block;
-  width: 220px;
+  width: 110px;
   height: auto;
   margin: 0 auto var(--ui-space-4);
 }

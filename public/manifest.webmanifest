@@ -1,0 +1,23 @@
+{
+  "id": "/",
+  "name": "VME — Valorisation des Matières de l’État",
+  "short_name": "VME",
+  "description": "Valorisation et suivi des matières et bâtiments de l’État.",
+  "lang": "fr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f1f5fc",
+  "theme_color": "#022e56",
+  "icons": [
+    { "src": "/icons/vme-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/vme-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    {
+      "src": "/icons/vme-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [{ "name": "Mon profil", "url": "/profil" }]
+}

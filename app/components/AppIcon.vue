@@ -1,6 +1,9 @@
-<script setup lang="ts">
+<script lang="ts">
 import {
   Activity,
+  ChartNoAxesCombined,
+  ShieldCheck,
+  Smartphone,
   Ban,
   Bell,
   ArrowLeftRight,
@@ -42,9 +45,12 @@ import {
 } from 'lucide-vue-next'
 import type { Component } from 'vue'
 
-const props = defineProps<{ name: string; size?: number }>()
+// Partagé par toutes les icônes : ne pas recréer le catalogue pour chaque cellule.
 const icons: Record<string, Component> = {
   activity: Activity,
+  statistics: ChartNoAxesCombined,
+  shield: ShieldCheck,
+  install: Smartphone,
   articles: Files,
   ban: Ban,
   bell: Bell,
@@ -84,6 +90,10 @@ const icons: Record<string, Component> = {
   users: Users,
   warning: TriangleAlert,
 }
+</script>
+
+<script setup lang="ts">
+const props = defineProps<{ name: string; size?: number }>()
 const icon = computed(() => icons[props.name] ?? Info)
 </script>
 

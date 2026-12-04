@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { Role, UserInput } from '~/types/api'
 import { GENDERS } from '~/utils/users'
+import { ROLE_GUIDE, roleWarnings } from '~/utils/roles'
 
 /** Identité et rôles d’un compte (ancien formulaire de création et de modification). */
 const props = defineProps<{
@@ -62,16 +63,36 @@ const rolesError = computed(() => {
         </p>
       </div>
     </div>
-    <fieldset class="choices" :aria-describedby="rolesError ? `${legend}-erreur` : undefined">
-      <legend class="field-label">Rôles<span class="ui-muted"> (au moins un)</span></legend>
-      <label v-for="role in roles" :key="role.name" class="choice">
-        <input v-model="model.roles" type="checkbox" :value="role.name" />
-        <span>{{ role.label }}</span>
-      </label>
+    <fieldset
+      class="choices role-picker"
+      :disabled="busy"
+      :aria-describedby="rolesError ? `${legend}-erreur` : undefined"
+    >
+      <legend class="field-label">
+        Rôles et habilitations
+        <span class="ui-muted">({{ model.roles.length }} sélectionné(s), au moins un)</span>
+      </legend>
+      <div class="role-grid">
+        <label
+          v-for="role in roles"
+          :key="role.name"
+          class="role-option"
+          :class="{ 'is-selected': model.roles.includes(role.name) }"
+        >
+          <input v-model="model.roles" type="checkbox" :value="role.name" />
+          <span
+            ><strong>{{ role.label }}</strong
+            ><small>{{ ROLE_GUIDE[role.name]?.description }}</small></span
+          >
+        </label>
+      </div>
       <p v-if="rolesError" :id="`${legend}-erreur`" class="field-error ui-error">
         <AppIcon name="error" :size="16" />{{ rolesError }}
       </p>
     </fieldset>
+    <UiNotice v-for="warning in roleWarnings(model.roles)" :key="warning" kind="warning">{{
+      warning
+    }}</UiNotice>
     <slot name="extra" />
     <div class="actions">
       <UiButton type="submit" :busy="busy">{{ submitLabel }}</UiButton>

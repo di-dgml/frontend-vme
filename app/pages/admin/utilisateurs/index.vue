@@ -7,11 +7,12 @@ import { STATUS_OPTIONS, displayName, statusKind } from '~/utils/users'
 definePageMeta({ permission: 'administrer' })
 useHead({ title: 'Utilisateurs — VME' })
 const api = useApi()
+const route = useRoute()
 const { busy: acting, message: actionMessage, failed: actionFailed, run } = useUserActions()
 const { take } = useFlash()
 const q = ref('')
 const status = ref('')
-const role = ref('')
+const role = ref(typeof route.query.role === 'string' ? route.query.role : '')
 const sort = ref('created_asc')
 const perPage = ref('10')
 const roles = ref<Role[]>([])
@@ -138,7 +139,11 @@ useLiveSearch(q, () => load(1), busy)
         </template>
         <template #email="{ row }">{{ row.email }}</template>
         <template #gender="{ row }">{{ row.gender }}</template>
-        <template #roles="{ row }">{{ row.roles.map((item) => item.label).join(', ') }}</template>
+        <template #roles="{ row }"
+          ><div class="role-summary">
+            <UiBadge v-for="item in row.roles" :key="item.name">{{ item.label }}</UiBadge>
+          </div></template
+        >
         <template #status="{ row }">
           <UiBadge :kind="statusKind(row.status)">{{ row.status_label }}</UiBadge>
         </template>

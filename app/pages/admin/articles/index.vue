@@ -153,24 +153,18 @@ useLiveSearch(q, () => load(1), busy)
         </template>
         <template #actions="{ row }">
           <div class="row-actions">
-            <NuxtLink
+            <RowAction
               :to="`/admin/articles/${row.id}/modifier`"
-              class="icon-button"
-              :aria-label="`Modifier l’article ${row.code}`"
-              :title="`Modifier l’article ${row.code}`"
-            >
-              <AppIcon name="edit" />
-            </NuxtLink>
-            <button
-              type="button"
-              class="icon-button is-danger"
+              icon="edit"
+              :label="`Modifier l’article ${row.code}`"
+            />
+            <RowAction
+              icon="trash"
+              danger
               :disabled="deletion.busy.value"
-              :aria-label="`Supprimer l’article ${row.code}`"
-              :title="`Supprimer l’article ${row.code}`"
+              :label="`Supprimer l’article ${row.code}`"
               @click="remove(row)"
-            >
-              <AppIcon name="trash" />
-            </button>
+            />
           </div>
         </template>
       </UiTable>

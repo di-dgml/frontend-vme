@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { RoleName } from '~/types/api'
+import { ROLE_GUIDE } from '~/utils/roles'
 
 definePageMeta({ layout: 'auth' })
 useHead({ title: 'Choix du rôle — VME' })
@@ -29,7 +30,11 @@ async function choose(role: RoleName) {
         @click="choose(role.name)"
       >
         {{ role.label }}
+        <span v-if="role.name === user?.active_role"> · Actif</span>
       </UiButton>
+      <p v-if="user?.active_role" class="ui-muted">
+        {{ ROLE_GUIDE[user.active_role]?.description }}
+      </p>
     </div>
     <p><button type="button" class="link-button" @click="logout">Déconnexion</button></p>
   </div>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 390" fill="none">
+  <defs>
+    <linearGradient id="screen" x1="220" y1="60" x2="430" y2="245" gradientUnits="userSpaceOnUse"><stop stop-color="#E6F5FF"/><stop offset="1" stop-color="#B0D8EF"/></linearGradient>
+    <linearGradient id="box" x1="460" y1="210" x2="630" y2="350" gradientUnits="userSpaceOnUse"><stop stop-color="#F5D98F"/><stop offset="1" stop-color="#CBA152"/></linearGradient>
+  </defs>
+  <ellipse cx="362" cy="355" rx="315" ry="18" fill="#001D38" opacity=".25"/>
+  <circle cx="350" cy="190" r="165" fill="#FFFFFF" opacity=".04"/>
+  <circle cx="350" cy="190" r="130" stroke="#94C5E5" stroke-dasharray="5 12" opacity=".25"/>
+  <!-- Mobilier inventorié -->
+  <path d="M65 209H212V228H65z" fill="#D5E7EF"/><path d="M77 227H91V339H77zM187 227H201V339H187z" fill="#8EB8CF"/>
+  <rect x="89" y="143" width="95" height="66" rx="9" fill="#DAEDF6"/>
+  <path d="M99 160H171M99 177H155" stroke="#7EA9C1" stroke-width="5" stroke-linecap="round"/>
+  <rect x="129" y="190" width="35" height="27" rx="4" fill="#5EC399"/><path d="m137 203 6 6 12-13" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Matériel informatique et fiche d’inventaire -->
+  <rect x="211" y="74" width="261" height="181" rx="14" fill="#0B2C4A" stroke="#83B9D7" stroke-width="5"/>
+  <rect x="223" y="87" width="237" height="153" rx="5" fill="url(#screen)"/>
+  <path d="M192 255H491L518 277H166L192 255Z" fill="#B2CFDF"/><path d="M166 277H518L506 286H178L166 277Z" fill="#7BA7BF"/>
+  <rect x="240" y="104" width="64" height="116" rx="5" fill="#FFFFFF" opacity=".7"/>
+  <rect x="249" y="116" width="45" height="6" rx="3" fill="#659AB9"/><path d="M251 139H290M251 157H290M251 175H278" stroke="#B6D2E1" stroke-width="5" stroke-linecap="round"/>
+  <path d="M327 201V170M356 201V148M385 201V130M414 201V111" stroke="#16865D" stroke-width="16" stroke-linecap="round"/>
+  <path d="m320 148 31-24 32 1 39-31" stroke="#E6B652" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Bordereau de valorisation -->
+  <rect x="418" y="147" width="140" height="192" rx="10" fill="#F7FBFD" stroke="#A5C9DD" stroke-width="3"/>
+  <rect x="449" y="136" width="79" height="25" rx="7" fill="#5FC59B"/>
+  <rect x="454" y="179" width="75" height="7" rx="3" fill="#214F70"/><rect x="438" y="204" width="12" height="12" rx="3" fill="#D5EEE4"/>
+  <path d="m440 209 3 3 6-6" stroke="#087F57" stroke-width="2"/><path d="M463 210H534M463 238H534M463 266H511" stroke="#C0D8E6" stroke-width="6" stroke-linecap="round"/>
+  <rect x="438" y="232" width="12" height="12" rx="3" fill="#D5EEE4"/><path d="m440 237 3 3 6-6" stroke="#087F57" stroke-width="2"/>
+  <rect x="438" y="260" width="12" height="12" rx="3" fill="#D5EEE4"/><path d="m440 265 3 3 6-6" stroke="#087F57" stroke-width="2"/>
+  <rect x="439" y="291" width="96" height="26" rx="5" fill="#E1F2EA"/><path d="M453 304H520" stroke="#16865D" stroke-width="5" stroke-linecap="round"/>
+  <!-- Matières étiquetées -->
+  <path d="m519 260 68-33 71 34v78l-69 28-70-28z" fill="url(#box)"/><path d="m519 260 70 31 69-30M589 291v76M553 244l71 32" stroke="#AE8440" stroke-width="3"/>
+  <path d="m553 243 17-8 69 34-16 8z" fill="#F8E6B5"/>
+  <rect x="530" y="288" width="36" height="33" rx="3" fill="#FFF8E7"/><path d="M537 295V314M542 295V314M550 295V314M557 295V314" stroke="#846736" stroke-width="2"/>
+  <!-- Valeur patrimoniale -->
+  <ellipse cx="291" cy="330" rx="48" ry="15" fill="#E1B450"/><path d="M243 311v19c0 9 21 16 48 16s48-7 48-16v-19" fill="#D1A13A"/><ellipse cx="291" cy="311" rx="48" ry="15" fill="#F7D783"/>
+  <path d="M255 308v-20c0-9 21-16 48-16s48 7 48 16v20c0 9-21 16-48 16s-48-7-48-16" fill="#E6BC59"/><ellipse cx="303" cy="288" rx="48" ry="15" fill="#FADEA0"/>
+  <path d="M289 286h28m-21-5-5 5 5 5" stroke="#A27422" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Sceau de contrôle -->
+  <circle cx="568" cy="110" r="37" fill="#5FC59B"/><circle cx="568" cy="110" r="29" stroke="#B6EAD5" stroke-width="2"/><path d="m551 110 12 12 22-25" stroke="white" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M173 106h23M184 95v22M614 184h18M623 175v18" stroke="#8DC5E4" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+</svg>

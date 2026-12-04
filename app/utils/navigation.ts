@@ -1,4 +1,5 @@
 import type { CurrentUser, Feature, Permission, RoleName } from '../types/api'
+import { effectivePermissions } from './roles'
 
 export interface NavItem {
   label: string
@@ -6,12 +7,15 @@ export interface NavItem {
   icon: string
   /** Module activable : l’entrée n’apparaît que s’il est ouvert. */
   feature?: Feature
+  permission?: Permission
 }
 
 type Exists = (path: string) => boolean
 
 const ADMIN: NavItem[] = [
   { label: 'Tableau de bord', to: '/admin', icon: 'dashboard' },
+  { label: 'Statistiques avancées', to: '/admin/statistiques', icon: 'statistics' },
+  { label: 'Rôles & habilitations', to: '/admin/roles', icon: 'shield' },
   { label: 'Utilisateurs', to: '/admin/utilisateurs', icon: 'users' },
   { label: 'Sections', to: '/admin/sections', icon: 'sections' },
   { label: 'Articles', to: '/admin/articles', icon: 'articles' },
@@ -48,11 +52,16 @@ const BY_ROLE: Record<RoleName, NavItem[]> = {
 export function menuFor(user: CurrentUser, exists: Exists): NavItem[] {
   const own = user.roles.some((role) => role.name === user.active_role)
   const items = own && user.active_role ? BY_ROLE[user.active_role] : []
-  const open = (item: NavItem) => !item.feature || user.features?.[item.feature] === true
-  return [
-    { label: 'Accueil', to: '/', icon: 'home' },
-    ...items.filter((item) => exists(item.to) && open(item)),
-  ]
+  const permissions = effectivePermissions(user)
+  const open = (item: NavItem) =>
+    (!item.feature || user.features?.[item.feature] === true) &&
+    (!item.permission || permissions.includes(item.permission))
+  return items.filter(
+    (item) =>
+      exists(item.to) &&
+      open(item) &&
+      (user.active_role !== 'administrateur' || permissions.includes('administrer')),
+  )
 }
 
 /** Page d’arrivée de l’ancien VME selon le rôle (AUT-08), tant que le module existe. */
@@ -111,7 +120,7 @@ export function decideAccess(
   if (user.roles.length > 1 && !user.active_role && path !== '/mot-de-passe')
     return path === '/choix-role' ? null : '/choix-role'
   if (path === '/choix-role' && user.roles.length < 2) return '/'
-  if (target.permission && !user.permissions.includes(target.permission)) return 403
+  if (target.permission && !effectivePermissions(user).includes(target.permission)) return 403
   if (target.feature && user.features?.[target.feature] !== true) return 404
   return null
 }

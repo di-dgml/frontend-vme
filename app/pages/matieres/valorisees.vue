@@ -2,8 +2,8 @@
 definePageMeta({ permission: 'saisir_matiere' })
 useHead({ title: 'Listes valorisées — VME' })
 const route = useRoute()
-const { user } = useAuth()
-const isValidator = computed(() => user.value?.permissions.includes('valider_matiere') ?? false)
+const { can } = useAuth()
+const isValidator = computed(() => can('valider_matiere'))
 const scope = computed<'mine' | 'all'>(() =>
   isValidator.value && route.query.vue === 'tous' ? 'all' : 'mine',
 )

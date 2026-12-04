@@ -105,9 +105,7 @@ describe('menus et page d’arrivée', () => {
   it('ne montre que le menu d’un rôle réellement détenu', () => {
     const labels = (value: CurrentUser) => menuFor(value, all).map((item) => item.label)
     expect(labels(user(['operateur_saisie_vm']))).toContain('Nouvelle valorisation')
-    expect(labels(user(['operateur_saisie_vm'], { active_role: 'administrateur' }))).toEqual([
-      'Accueil',
-    ])
+    expect(labels(user(['operateur_saisie_vm'], { active_role: 'administrateur' }))).toEqual([])
   })
 })
 

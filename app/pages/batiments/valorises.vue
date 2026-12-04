@@ -2,8 +2,8 @@
 definePageMeta({ permission: 'saisir_batiment' })
 useHead({ title: 'Projets de bâtiments valorisés — VME' })
 const route = useRoute()
-const { user } = useAuth()
-const isValidator = computed(() => user.value?.permissions.includes('valider_batiment') ?? false)
+const { can } = useAuth()
+const isValidator = computed(() => can('valider_batiment'))
 const scope = computed<'mine' | 'all'>(() =>
   isValidator.value && route.query.vue === 'toutes' ? 'all' : 'mine',
 )

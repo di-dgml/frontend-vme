@@ -56,9 +56,9 @@ onMounted(async () => {
     <article v-if="list && !loading">
       <img
         class="print-logo"
-        src="/images/vme-identite.png"
-        width="1774"
-        height="887"
+        src="/images/vme-logo.png"
+        width="1024"
+        height="1024"
         alt="VME — Plateforme nationale de valorisation des matières et bâtiments de l’État"
       />
       <h1 class="print-title">Liste des Articles Valorisés</h1>
@@ -83,33 +83,40 @@ onMounted(async () => {
           }}
         </div>
       </div>
-      <table class="print-table">
-        <thead>
-          <tr>
-            <th>ANNEE</th>
-            <th>CODE</th>
-            <th>FAMILLE</th>
-            <th>DÉSIGNATION</th>
-            <th>VALEUR UNITAIRE</th>
-            <th>QTÉ</th>
-            <th>VALEUR TOTALE</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr v-for="item in items" :key="item.id">
-            <td class="center">{{ item.year }}</td>
-            <td class="center">{{ item.code }}</td>
-            <td>{{ item.family }}</td>
-            <td>{{ item.description }}</td>
-            <td class="numeric">{{ plain(item.unit_price) }}</td>
-            <td class="center">{{ item.quantity }}</td>
-            <td class="numeric">{{ plain(item.total) }}</td>
-          </tr>
-          <tr v-if="!items.length">
-            <td colspan="7" class="center">Aucun article valorisé trouvé.</td>
-          </tr>
-        </tbody>
-      </table>
+      <div
+        class="print-table-scroll"
+        tabindex="0"
+        role="region"
+        aria-label="Liste valorisée, défilement horizontal"
+      >
+        <table class="print-table">
+          <thead>
+            <tr>
+              <th>ANNEE</th>
+              <th>CODE</th>
+              <th>FAMILLE</th>
+              <th>DÉSIGNATION</th>
+              <th>VALEUR UNITAIRE</th>
+              <th>QTÉ</th>
+              <th>VALEUR TOTALE</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="item in items" :key="item.id">
+              <td class="center">{{ item.year }}</td>
+              <td class="center">{{ item.code }}</td>
+              <td>{{ item.family }}</td>
+              <td>{{ item.description }}</td>
+              <td class="numeric">{{ plain(item.unit_price) }}</td>
+              <td class="center">{{ item.quantity }}</td>
+              <td class="numeric">{{ plain(item.total) }}</td>
+            </tr>
+            <tr v-if="!items.length">
+              <td colspan="7" class="center">Aucun article valorisé trouvé.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
       <p class="print-total">
         <strong>TOTAL GÉNÉRAL :</strong> {{ plain(list.total_amount) }} FCFA
       </p>

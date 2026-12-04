@@ -1,6 +1,7 @@
-import type { CurrentUser, RoleName } from '~/types/api'
+import type { CurrentUser, RoleName, Permission } from '~/types/api'
 import { toApiError, type ApiError } from '~/utils/errors'
 import { homePath } from '~/utils/navigation'
+import { effectivePermissions } from '~/utils/roles'
 
 export const useAuth = () => {
   const user = useCurrentUser()
@@ -29,6 +30,8 @@ export const useAuth = () => {
   }
 
   async function selectRole(role: RoleName) {
+    if (!user.value?.roles.some((item) => item.name === role))
+      throw new Error('Ce rôle ne vous est pas attribué.')
     const body = { role }
     user.value = (await api<{ data: CurrentUser }>('/me/active-role', { method: 'PUT', body })).data
   }
@@ -49,8 +52,10 @@ export const useAuth = () => {
   }
 
   const home = () => (user.value ? homePath(user.value, exists) : '/connexion')
+  const can = (permission: Permission) =>
+    !!user.value && effectivePermissions(user.value).includes(permission)
 
-  return { user, load, login, logout, selectRole, refresh, home, exists }
+  return { user, load, login, logout, selectRole, refresh, home, exists, can }
 }
 
 function toUserMessage(failure: ApiError): string {
